@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje_0906</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- 1. GİRİŞ / KİLİT EKRANI -->
+    <div id="boot-screen">
+        <div class="login-container">
+            <h2>SİSTEME GİRİŞ</h2>
+            <p>Devam etmek için şifremizi gir aşkım.</p>
+            <p style="font-size: 0.75rem; color: #555; font-style: italic; margin-bottom: 1.5rem;">İpucu: İlk konuştuğumuz gün.</p>
+            <input type="tel" id="pin-input" maxlength="8" placeholder="GGAAYYYY" style="-webkit-text-security: disc;">
+            <button id="login-btn">DOĞRULA</button>
+            <p id="error-msg" class="hidden">Çok ayıp ama nasıl bilemezsin.</p>
+        </div>
+    </div>
+
+    <!-- 2. ANA İÇERİK (LİNEER AKIŞ / SLIDER) -->
+    <div id="main-content" class="hidden">
+        <div class="slider-wrapper">
+            <img id="slider-img" src="" alt="Kayıt">
+            <p id="slider-text"></p>
+            <button id="next-btn">SONRAKİİİİ</button>
+        </div>
+    </div>
+
+    <!-- 3. FİNAL FAZI (DAKTİLO EKRANI) -->
+    <div id="final-phase" class="hidden">
+        <p id="typewriter-text"></p>
+    </div>
+
+    <!-- ARKA PLAN SESİ -->
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JAVASCRIPT BAĞLANTISI (BUNUN DIŞINDA BİR SCRIPT ETİKETİ OLAMAZ) -->
+    <script src="app.js"></script>
+</body>
+</html>

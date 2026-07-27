@@ -1,0 +1,173 @@
+/* --- GLOBAL SIFIRLAMA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #070707;
+    color: #eaeaea;
+    overflow: hidden; /* Dikey kaydırmayı kilitler */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 1. KİLİT EKRANI (BOOT) TASARIMI --- */
+#boot-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #151515 0%, #000000 100%);
+    transition: opacity 1s ease;
+}
+
+.login-container {
+    text-align: center;
+    padding: 3rem;
+    border: 1px solid #222;
+    background: rgba(10, 10, 10, 0.9);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    border-radius: 4px;
+}
+
+.login-container h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: #fff;
+}
+
+.login-container p {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+#pin-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #444;
+    color: #fff;
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    width: 100%;
+    margin-bottom: 2rem;
+    outline: none;
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s;
+}
+
+#pin-input:focus {
+    border-bottom: 1px solid #aaa;
+}
+
+#login-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 0.75rem 2rem;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+#login-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+#error-msg {
+    color: #ff3333;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* Kilit Ekranı Hata Titreme Efekti */
+.shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* --- 2. LİNEER AKIŞ (SLIDER) TASARIMI --- */
+#main-content {
+    height: 100vh;
+    position: relative;
+}
+
+.slider-wrapper {
+    max-width: 500px;
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2rem;
+    background: #0a0a0a;
+    border: 1px solid #222;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#slider-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    filter: grayscale(30%) contrast(120%);
+    border: 1px solid #333;
+}
+
+#slider-text {
+    color: #ccc;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    min-height: 50px; /* Metin değişirken çerçevenin zıplamasını engeller */
+}
+
+#next-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 0.75rem 2rem;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    font-size: 0.8rem;
+}
+
+#next-btn:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* --- 3. FİNAL FAZI (DAKTİLO) TASARIMI --- */
+#final-phase {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: #030303;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Metni merkezden değil, yukarıdan başlatır */
+    padding: 10vh 2rem 5rem 2rem; /* Üstten ve alttan okumayı kolaylaştıran boşluklar bırakır */
+    overflow-y: auto; /* Yazı ekrandan uzun olursa dikey scroll'u (kaydırma) otomatik açar */
+}
